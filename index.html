@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hussain Rizaan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Tokens ───────────────────────────────────────── */
+    :root {
+      --navy:      #0d1f3c;
+      --navy-mid:  #162d52;
+      --navy-light:#1e3a6a;
+      --teal:      #2ec4b6;
+      --teal-dim:  #1fa99e;
+      --white:     #ffffff;
+      --off-white: #f5f7fb;
+      --text-muted:#8a9bc0;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --nav-h: 68px;
+    }
+
+    /* ── Reset ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(13,31,60,0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(46,196,182,0.15);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 6vw, 4rem);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1.5px; background: var(--teal);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* Hamburger */
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+    #menu-check { display: none; }
+    @media (max-width: 640px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        position: fixed; top: var(--nav-h); right: 0; left: 0;
+        flex-direction: column; gap: 0;
+        background: var(--navy-mid);
+        border-top: 1px solid rgba(46,196,182,0.1);
+        padding: 1.5rem 2rem;
+        transform: translateY(-110%);
+        transition: transform 0.35s ease;
+        pointer-events: none;
+      }
+      #menu-check:checked ~ .nav-links {
+        transform: translateY(0);
+        pointer-events: all;
+      }
+      .nav-links a { font-size: 0.9rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      #menu-check:checked ~ .nav-toggle span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      #menu-check:checked ~ .nav-toggle span:nth-child(2) { opacity: 0; }
+      #menu-check:checked ~ .nav-toggle span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(var(--nav-h) + 2rem) clamp(1.5rem, 8vw, 6rem) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative background geometry */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -10%;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,196,182,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; left: -15%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,58,106,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Grid lines decoration */
+    .grid-decoration {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(46,196,182,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46,196,182,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--teal);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      opacity: 0; animation: fadeUp 0.9s 0.4s ease forwards;
+    }
+    .hero-name strong {
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--white) 40%, var(--teal));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards;
+    }
+    .hero-tagline em { color: var(--teal); font-style: italic; }
+
+    .hero-intro {
+      max-width: 540px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.9s 0.8s ease forwards;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.9s 1s ease forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--teal);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 3px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #26d9cb; transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 3px;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); background: rgba(46,196,182,0.07); transform: translateY(-2px); }
+
+    /* ── STATS STRIP ─────────────────────────────────────────── */
+    .stats-strip {
+      position: relative; z-index: 1;
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(46,196,182,0.1);
+      border-bottom: 1px solid rgba(46,196,182,0.1);
+      padding: 2.5rem clamp(1.5rem, 8vw, 6rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.6rem; font-weight: 700;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: rgba(0,0,0,0.25);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem clamp(1.5rem, 6vw, 4rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.8rem; color: var(--text-muted); }
+    footer .footer-links { display: flex; gap: 1.5rem; }
+    footer .footer-links a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    footer .footer-links a:hover { color: var(--teal); }
+
+    /* ── Animations ──────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ────────────────────────────────────────────── -->
+  <nav>
+    <a href="index.html" class="nav-logo">H<span>.</span>Rizaan</a>
+    <input type="checkbox" id="menu-check" />
+    <label for="menu-check" class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="professional.html">Professional</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="grid-decoration"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Welcome to my portfolio</p>
+      <h1 class="hero-name">
+        Hussain<br><strong>Rizaan</strong>
+      </h1>
+      <p class="hero-tagline">Marketing Student &amp; <em>Aspiring Photographer</em></p>
+      <p class="hero-intro">
+        Based in Malé, Maldives, I am a marketing student with a passion for visual storytelling and creative communication. I believe great marketing and great photography share the same soul — the art of making people feel something.
+      </p>
+      <div class="hero-cta">
+        <a href="about.html" class="btn-primary">Discover My Story →</a>
+        <a href="professional.html" class="btn-ghost">View CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ──────────────────────────────────────────── -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-number">🎓</div>
+      <div class="stat-label">Distinction Graduate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">📸</div>
+      <div class="stat-label">Photography Enthusiast</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">🌊</div>
+      <div class="stat-label">Malé, Maldives</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">🎯</div>
+      <div class="stat-label">Marketing & Branding</div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <p>© 2025 Hussain Rizaan · Malé, Maldives</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="professional.html">Professional</a>
+    </div>
+  </footer>
+
+</body>
+</html>
